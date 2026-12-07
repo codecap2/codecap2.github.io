@@ -13,7 +13,7 @@
     { id: 'hera', e: '🦚', n: 'Hera', d: 'Reina del Olimpo · matrimonio y familia', m: 'Su ave es el pavo real: la leyenda dice que puso en su cola los cien ojos del gigante Argos, su fiel guardián.', f: 'Según un mito, la Vía Láctea nació de la leche de Hera, que se derramó por el cielo cuando apartó al pequeño Heracles.', p: 'Una reina presume sus colores donde se ofrecen los servicios.' },
     { id: 'poseidon', e: '🔱', n: 'Poseidón', d: 'Señor de los mares · terremotos y caballos', m: 'Compitió con Atenea por la ciudad de Atenas. Él ofreció una fuente de agua salada; ella, el olivo, y ganó.', f: 'En una versión del mito, creó el primer caballo golpeando una roca con su tridente. Por eso también era el dios de los caballos.', p: 'Dentro del templo de los trabajos, el señor de los mares vigila.' },
     { id: 'demeter', e: '🌾', n: 'Deméter', d: 'Cosechas y estaciones', m: 'Cuando Hades se llevó a su hija Perséfone, la tierra se secó de tristeza. Cada vez que Perséfone regresa, vuelve la primavera.', f: 'Enseñó la agricultura al príncipe Triptólemo, que recorrió el mundo en un carro tirado por serpientes aladas repartiendo semillas.', p: 'La diosa de las estaciones vive junto al clima.' },
-    { id: 'atenea', e: '🦉', n: 'Atenea', d: 'Sabiduría y estrategia', m: 'Nació ya adulta y armada, directo de la cabeza de Zeus. Su búho representa ver con claridad, incluso en la oscuridad.', f: 'La ciudad de Atenas lleva su nombre, y el Partenón, en lo alto de la Acrópolis, se construyó en su honor.', p: 'Donde Isaac se presenta, la sabiduría lo observa todo.' },
+    { id: 'atenea', e: '🦉', n: 'Atenea', d: 'Sabiduría y estrategia', m: 'Nació ya adulta y armada, directo de la cabeza de Zeus. Su búho representa ver con claridad, incluso en la oscuridad.', f: 'La ciudad de Atenas lleva su nombre, y el Partenón, en lo alto de la Acrópolis, se construyó en su honor.', p: 'Donde el fundador se presenta, la sabiduría lo observa todo.' },
     { id: 'apolo', e: '🎶', n: 'Apolo', d: 'Luz, música y profecía', m: 'Tocaba la lira que le regaló Hermes y su oráculo de Delfos era el más famoso del mundo. Con los siglos, muchos lo confundieron con Helios.', f: 'En su honor se celebraban los Juegos Píticos de Delfos, que además de deportes tenían concursos de música y poesía.', p: 'Las columnas de la portada suenan como cuerdas… tócalas todas.' },
     { id: 'artemisa', e: '🏹', n: 'Artemisa', d: 'Cacería y bosques', m: 'Gemela de Apolo y protectora de los animales; nunca fallaba un tiro con su arco. Con los siglos, también la vieron como la luna, igual que a Selene.', f: 'Su templo en Éfeso era tan impresionante que fue una de las Siete Maravillas del Mundo Antiguo.', p: 'Quien nunca falla vigila que la entrega llegue a tiempo.' },
     { id: 'ares', e: '⚔️', n: 'Ares', d: 'Guerra y valor', m: 'El dios de la batalla, temido incluso en el Olimpo. Curiosamente, su hermana Atenea casi siempre le ganaba con estrategia.', f: 'Los romanos lo llamaban Marte. Por eso el planeta rojo y el mes de marzo llevan su nombre.', p: 'Hasta la mejor forma de trabajar tiene sus armas.' },
@@ -146,7 +146,6 @@
       d.onclick = voltear; d.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); voltear(); } };
     });
     var r = '';
-    if (hallados.atenea) r += T('<p>🦉 <b>Regalo de Atenea:</b> <a href="cv/CV_IECS_2026.pdf" target="_blank" rel="noopener">el pergamino de Isaac (su CV)</a></p>', '<p>🦉 <b>Athena’s gift:</b> <a href="cv/CV_IECS_2026.pdf" target="_blank" rel="noopener">Isaac’s scroll (his résumé, in Spanish)</a></p>');
     if (total() === N) r += T('<p class="gloria">🏛️ Conquistaste el Olimpo.<br>Si quieres una página así de viva para tu negocio,<br><a href="#contacto" id="irContacto">ya sabes dónde encontrarme</a>.</p>', '<p class="gloria">🏛️ You conquered Olympus.<br>If you want a website this alive for your business,<br><a href="#contacto" id="irContacto">you know where to find me</a>.</p>');
     $('#recompensa').innerHTML = r;
     var ir = $('#irContacto'); if (ir) ir.onclick = cerrarCodice;
@@ -299,7 +298,7 @@
       for (var i = 0; i <= 10; i++) { var p = i / 10, ease = p * p * (3 - 2 * p); marcos.push({ transform: 'translate(' + (dx * ease) + 'px,' + (dy * ease - Math.sin(p * Math.PI) * 120 + Math.sin(p * Math.PI * 5) * 10) + 'px) rotate(' + (Math.sin(p * Math.PI * 2) * 8) + 'deg) scale(' + (1 + Math.sin(p * Math.PI) * .35 - p * .55) + ')', opacity: p > .9 ? (1 - p) * 10 : 1 }); }
       b.animate(marcos, { duration: 2200, easing: 'linear' }).onfinish = llegar;
     } else llegar();
-    hallar('atenea', '🦉 El búho de Atenea te deja un pergamino secreto: el CV de Isaac.');
+    hallar('atenea', '🦉 El búho de Atenea abre los ojos: la sabiduría todo lo ve.');
   };
   // Helios: el sol baja despacio detrás de las dunas, con su atardecer
   var animandoCielo = false;
@@ -461,7 +460,7 @@
 
   // ---------- Contacto protegido (el número no está escrito en la página) ----------
   var n = ['52', '449', '125', '98', '64'].join(''), c = ['olimpo.web.ags', 'gmail.com'].join('@');
-  $('#btnWhats').addEventListener('click', function () { this.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(T('Hola, Isaac. Vi tu portafolio de Olimpo y me interesa una página.', 'Hi, Isaac. I saw your Olimpo portfolio and I’m interested in a website.')); });
+  $('#btnWhats').addEventListener('click', function () { this.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(T('Hola. Vi tu portafolio de Olimpo y me interesa una página.', 'Hi. I saw your Olimpo portfolio and I’m interested in a website.')); });
   $('#btnCorreo').addEventListener('click', function () {
     this.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + c + '&su=' + encodeURIComponent(T('Quiero una página web', 'I want a website'));
     try { navigator.clipboard.writeText(c); decir(T('📋 Te abrí Gmail y además copié el correo: ', '📋 I opened Gmail for you and also copied the email: ') + c); } catch (e) {}
